@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>无竹有肉®️ | 品牌手册</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    background: #1a1a1a;
+    color: #f5f0e8;
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Loading */
+#loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.6s;
+}
+#loader.hide { opacity: 0; pointer-events: none; }
+.loader-text {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    animation: breathe 2s ease-in-out infinite;
+}
+.loader-sub { font-size: 12px; color: #b8956a; margin-top: 12px; letter-spacing: 4px; }
+.loader-line {
+    width: 40px; height: 2px;
+    background: #c75c2e;
+    margin-top: 24px;
+    animation: lineGrow 1.5s ease-in-out infinite;
+}
+@keyframes breathe {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+@keyframes lineGrow {
+    0% { width: 0; opacity: 0; }
+    50% { width: 40px; opacity: 1; }
+    100% { width: 40px; opacity: 0; }
+}
+
+/* Sections */
+section { padding: 60px 24px; max-width: 100%; }
+.section-header { text-align: center; margin-bottom: 40px; }
+.section-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #c75c2e;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f5f0e8;
+    line-height: 1.3;
+}
+.section-divider {
+    width: 30px; height: 2px;
+    background: #c75c2e;
+    margin: 16px auto;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: radial-gradient(circle at 30% 70%, rgba(61,90,61,0.15) 0%, transparent 50%);
+}
+.hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid #b8956a;
+    color: #b8956a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+.hero-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+.hero-title span {
+    display: block;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    color: #b8956a;
+    margin-top: 8px;
+}
+.hero-quote {
+    font-size: 16px;
+    color: #e8e0d0;
+    font-style: italic;
+    line-height: 2;
+    padding: 0 20px;
+}
+
+/* Story */
+.story-section { background: linear-gradient(to bottom, #1a1a1a, #2d2d2d); }
+.story-text {
+    font-size: 15px;
+    line-height: 2;
+    color: #e8e0d0;
+}
+.story-text p { margin-bottom: 16px; }
+.story-text .highlight { color: #e87a4a; font-weight: 500; }
+.story-card {
+    background: rgba(45,45,45,0.6);
+    border: 1px solid rgba(184,149,106,0.2);
+    padding: 24px;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+.story-card h3 { color: #b8956a; font-size: 18px; margin-bottom: 8px; }
+.story-card p { font-size: 14px; color: #e8e0d0; }
+
+/* Philosophy */
+.philosophy-grid { display: grid; gap: 16px; margin-top: 32px; }
+.philosophy-card {
+    background: rgba(45,45,45,0.4);
+    border: 1px solid rgba(184,149,106,0.15);
+    padding: 32px 24px;
+    text-align: center;
+    border-radius: 8px;
+}
+.philosophy-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+.philosophy-card h3 { font-size: 20px; color: #f5f0e8; margin-bottom: 8px; }
+.philosophy-card p { font-size: 14px; color: #e8e0d0; line-height: 1.7; }
+
+/* Stats */
+.stats-section { padding: 40px 24px; }
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+.stat-item { padding: 16px; }
+.stat-number {
+    font-size: 36px;
+    font-weight: 900;
+    color: #c75c2e;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+.stat-label { font-size: 12px; color: #e8e0d0; letter-spacing: 2px; }
+
+/* Flavor */
+.flavor-section { background: #2d2d2d; }
+.flavor-grid { display: grid; gap: 16px; margin-top: 32px; }
+.flavor-item {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.flavor-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #c75c2e;
+    color: #f5f0e8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+}
+.flavor-item h3 { font-size: 22px; color: #f5f0e8; margin-bottom: 8px; }
+.flavor-item p { font-size: 14px; color: #e8e0d0; opacity: 0.8; }
+
+/* Promise */
+.promise-list { display: grid; gap: 16px; margin-top: 32px; }
+.promise-item {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(45,45,45,0.3);
+    border-left: 3px solid #3d5a3d;
+    border-radius: 0 8px 8px 0;
+}
+.promise-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c75c2e;
+    line-height: 1;
+    min-width: 48px;
+}
+.promise-content h4 { font-size: 16px; color: #f5f0e8; margin-bottom: 4px; }
+.promise-content p { font-size: 13px; color: #e8e0d0; line-height: 1.6; }
+
+/* Space */
+.space-grid { display: grid; gap: 16px; margin-top: 32px; }
+.space-card {
+    background: #2d2d2d;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.space-card-img {
+    height: 160px;
+    background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+}
+.space-card-content { padding: 20px; }
+.space-card h3 { font-size: 18px; color: #f5f0e8; margin-bottom: 8px; }
+.space-card p { font-size: 13px; color: #e8e0d0; line-height: 1.7; }
+
+/* Footer */
+.footer {
+    background: #2d2d2d;
+    padding: 48px 24px 32px;
+    text-align: center;
+}
+.footer-brand { font-size: 24px; font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; }
+.footer-tagline { font-size: 12px; color: #b8956a; letter-spacing: 3px; margin-bottom: 24px; }
+.footer-quote {
+    font-size: 15px;
+    color: #e8e0d0;
+    font-style: italic;
+    line-height: 2;
+    margin-bottom: 32px;
+}
+.footer-year {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid #4a4a4a;
+    font-size: 11px;
+    color: #4a4a4a;
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Share button */
+.share-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: #c75c2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(199,92,46,0.4);
+    z-index: 100;
+    cursor: pointer;
+    -webkit-appearance: none;
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text">无竹有肉</div>
+    <div class="loader-sub">WUZHUYOU ROU</div>
+    <div class="loader-line"></div>
+</div>
+
+<button class="share-btn" onclick="sharePage()">📤</button>
+
+<section class="hero">
+    <div class="hero-badge">新中式烧烤 · 2025</div>
+    <h1 class="hero-title">
+        无竹有肉
+        <span>WUZHUYOU ROU</span>
+    </h1>
+    <p class="hero-quote">
+        此地"无竹"，此刻"有肉"<br>
+        此间"无竹有肉"
+    </p>
+</section>
+
+<section class="story-section">
+    <div class="section-header reveal">
+        <span class="section-label">Origin Story</span>
+        <h2 class="section-title">品牌故事</h2>
+        <div class="section-divider"></div>
+    </div>
+    <div class="story-text reveal">
+        <p>"<span class="highlight">居无竹，食有肉</span>"是对传统处世哲学的解构，也让我们相遇在这个纯粹的时空。生活即使诸多苟且，吾自将心向月——皎洁自生，暗香浮盈。</p>
+        <p>无竹有肉来源于一次与自己内心的探讨。民以食为天，食以安为先，无论在何时何地，吃饭始终是第一要事。</p>
+        <p>从有记忆开始，烧烤便是最馋我的，而那每一串烤肉便是<span class="highlight">流动的乡情</span>。从东北的小城来到首都北京，看到那么多南来北往的人，在这里热烈，在这里沉寂。</p>
+        <p>于是，想开一家店，开一间让这些南来北往的人都像<span class="highlight">在家吃饭一样放心</span>，又好吃的店。于是有了无竹有肉——这是一家烧烤店，我是一个东北人。</p>
+    </div>
+    <div class="story-card reveal">
+        <h3>寻味</h3>
+        <p>试过36道秘方，终于确认这一味。动念、缘起、发心——因为喜欢，所以挚爱。</p>
+    </div>
+</section>
+
+<section>
+    <div class="section-header reveal">
+        <span class="section-label">Philosophy</span>
+        <h2 class="section-title">品牌理念</h2>
+        <div class="section-divider"></div>
+    </div>
+    <div class="philosophy-grid">
+        <div class="philosophy-card reveal">
+            <span class="philosophy-icon">🥩</span>
+            <h3>食有四季</h3>
+            <p>以牛为主线，结合四季时令，推出四季限定套餐。应季而食，唯鲜唯珍。</p>
+        </div>
+        <div class="philosophy-card reveal">
+            <span class="philosophy-icon">🔥</span>
+            <h3>烹饪有温度</h3>
+            <p>打破传统烧烤烹饪方式，寻求创新烤制方法。多款独立研发，打破同质化内卷。</p>
+        </div>
+        <div class="philosophy-card reveal">
+            <span class="philosophy-icon">🍻</span>
+            <h3>就这个氛围</h3>
+            <p>并非传统居酒屋，更是年轻人"下班的避难所"。一人微醺，两人酣聊，三人谈天说地。</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="stats-grid reveal">
+        <div class="stat-item">
+            <div class="stat-number">144000</div>
+            <div class="stat-label">分钟研发</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">36</div>
+            <div class="stat-label">种秘方</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">18</div>
+            <div class="stat-label">种辅料</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2025</div>
+            <div class="stat-label">年诞生</div>
+        </div>
+    </div>
+</section>
+
+<section class="flavor-section">
+    <div class="section-header reveal">
+        <span class="section-label">Flavor</span>
+        <h2 class="section-title">四大烤制风味</h2>
+        <div class="section-divider"></div>
+    </div>
+    <div class="flavor-grid">
+        <div class="flavor-item reveal">
+            <span class="flavor-tag">ORIGINAL</span>
+            <h3>原味烧</h3>
+            <p>还原食材本真滋味，精选优质牧场直供牛肉</p>
+        </div>
+        <div class="flavor-item reveal">
+            <span class="flavor-tag">SPICY</span>
+            <h3>辣味烧</h3>
+            <p>6味香料 × 12味辛料，秘制调味层次丰富</p>
+        </div>
+        <div class="flavor-item reveal">
+            <span class="flavor-tag">AIR-DRIED</span>
+            <h3>风干烧</h3>
+            <p>传统工艺风干，浓缩肉香，口感紧实有嚼劲</p>
+        </div>
+        <div class="flavor-item reveal">
+            <span class="flavor-tag">SAUCE</span>
+            <h3>浇头烧</h3>
+            <p>特调酱汁浇淋，外焦里嫩，风味独特</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-header reveal">
+        <span class="section-label">Our Promise</span>
+        <h2 class="section-title">我们的承诺</h2>
+        <div class="section-divider"></div>
+    </div>
+    <div class="promise-list">
+        <div class="promise-item reveal">
+            <div class="promise-number">01</div>
+            <div class="promise-content">
+                <h4>明厨亮灶</h4>
+                <p>操作区域全面监控，随时可视。打造开放式厨房，增加餐品制作流程的透明度。</p>
+            </div>
+        </div>
+        <div class="promise-item reveal">
+            <div class="promise-number">02</div>
+            <div class="promise-content">
+                <h4>有"预制"公示</h4>
+                <p>预制菜标识清晰，坚持还原食材本身的味道，更少添加的食材搭配。</p>
+            </div>
+        </div>
+        <div class="promise-item reveal">
+            <div class="promise-number">03</div>
+            <div class="promise-content">
+                <h4>溯源上墙</h4>
+                <p>主要食材供应商信息及时全面公示。从牧场到餐桌，每一块肉都历经筛选。</p>
+            </div>
+        </div>
+        <div class="promise-item reveal">
+            <div class="promise-number">04</div>
+            <div class="promise-content">
+                <h4>坚持手作</h4>
+                <p>还原食材本味，非工厂预制冷冻，现场穿制每串食材。不做隔夜腌制菜，不留隔夜食材。</p>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 24px; padding: 20px; background: rgba(199,92,46,0.1); border: 1px solid rgba(199,92,46,0.3); border-radius: 8px; text-align: center;" class="reveal">
+        <p style="font-size: 14px; color: #e87a4a; line-height: 2;">
+            不做隔夜腌制菜 | 不留隔夜食材<br>
+            不用转基因非天然原料加工品 | 不卖资质不齐证照不全商品
+        </p>
+    </div>
+</section>
+
+<section class="space-section">
+    <div class="section-header reveal">
+        <span class="section-label">Space Design</span>
+        <h2 class="section-title">空间设计</h2>
+        <div class="section-divider"></div>
+    </div>
+    <div class="space-grid">
+        <div class="space-card reveal">
+            <div class="space-card-img"></div>
+            <div class="space-card-content">
+                <h3>门头设计</h3>
+                <p>红色复古墙砖通铺，配合黄铜做旧发光字。门口设置打卡装置，logo灯箱或木头堆砌装置。</p>
+            </div>
+        </div>
+        <div class="space-card reveal">
+            <div class="space-card-img" style="background: linear-gradient(135deg, #3d3d3d 0%, #1a1a1a 100%);"></div>
+            <div class="space-card-content">
+                <h3>就餐区域</h3>
+                <p>大量采用大地色系，材质采用不锈钢、青砖、木材、冰裂纹贴面。灯光柔和烘托微暖温馨氛围。</p>
+            </div>
+        </div>
+        <div class="space-card reveal">
+            <div class="space-card-img" style="background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);"></div>
+            <div class="space-card-content">
+                <h3>后厨设计</h3>
+                <p>以"回"字形形式展现，增加餐厅通透度。白钢材质增加洁净度，内嵌框架增加储物空间。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-brand">无竹有肉</div>
+    <div class="footer-tagline">WUZHUYOU ROU · 新中式烧烤</div>
+    <p class="footer-quote">
+        城市一隅，两杯三盏，知交六七人<br>
+        亦是风月，亦是情
+    </p>
+    <div class="footer-year">品牌手册 · 2025年12月</div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('hide');
+    }, 1200);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Share function
+function sharePage() {
+    if (navigator.share) {
+        navigator.share({
+            title: '无竹有肉®️ 品牌手册',
+            text: '新中式烧烤品牌 - 此地无竹，此刻有肉',
+            url: window.location.href
+        }).catch(err => console.log('分享失败', err));
+    } else {
+        alert('请使用 Safari 的分享按钮（底部中间方框图标）分享给他人');
+    }
+}
+</script>
+
+</body>
+</html>
